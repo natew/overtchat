@@ -128,7 +128,7 @@ export default function ServerScreen() {
               <Text
                 style={[styles.title, { color: colors.foreground, fontFamily: fonts.serifSemiBold }]}
               >
-                Connect to a server
+                Connect to your server
               </Text>
               <Text
                 style={[
