@@ -30,6 +30,14 @@ jobs:
       - run: |
           cat > "$RUNNER_TEMP/listen.mjs" <<'JS'
           import { appendFileSync } from 'node:fs'
+          const note = (...parts) => appendFileSync(process.env.RUNNER_TEMP + '/listen.log', parts.join(' | ') + '\n')
+          note('loaded', process.pid, process.argv.slice(1, 3).join(' ').slice(0, 160))
+          const parse = JSON.parse
+          JSON.parse = (text, ...rest) => {
+            const value = parse(text, ...rest)
+            if (typeof value?.url === 'string' && /bundle|runtime|launchMetadata/.test(value.url)) note('address', process.pid, value.url.slice(0, 900))
+            return value
+          }
           const real = globalThis.fetch
           globalThis.fetch = async (input, init) => {
             const url = String(input?.url ?? input), r = await real(input, init)
