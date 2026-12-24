@@ -14,20 +14,6 @@ permissions:
   id-token: write
 
 jobs:
-  recording:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: sootbean/soot-preview-action@v1
-        with:
-          mode: preview
-          package-manager: npm
-          install: npm ci
-          node-version: "22"
-          start: npm run start --workspace apps/mobile -- --port 8081
-          port: "8081"
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
