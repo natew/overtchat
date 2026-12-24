@@ -1,7 +1,10 @@
+import { requireNativeModule } from "expo";
 import { router } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "@/lib/theme";
+
+const hello = requireNativeModule<{ greeting(): string }>("Hello");
 
 export default function WelcomeScreen() {
   const { colors, radii, fonts } = useTheme();
@@ -18,7 +21,7 @@ export default function WelcomeScreen() {
           <Text
             style={[styles.tagline, { color: colors.mutedForeground, fontFamily: fonts.sansRegular }]}
           >
-            Your chat. Your endpoint. Your data.
+            {hello.greeting()}
           </Text>
         </View>
 
