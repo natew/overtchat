@@ -18,7 +18,7 @@ export default function WelcomeScreen() {
           <Text
             style={[styles.tagline, { color: colors.mutedForeground, fontFamily: fonts.sansRegular }]}
           >
-            Your chat. Your endpoint. Your data.
+            Your chat. Your endpoint. Your own data.
           </Text>
         </View>
 
