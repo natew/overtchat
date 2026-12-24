@@ -41,7 +41,7 @@ export default function WelcomeScreen() {
               { color: colors.primaryForeground, fontFamily: fonts.sansSemiBold },
             ]}
           >
-            Connect your server
+            Connect to your server
           </Text>
         </Pressable>
       </View>
