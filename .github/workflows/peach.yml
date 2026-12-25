@@ -21,9 +21,9 @@ jobs:
       - uses: actions/checkout@v4
       # test only: this run uses the unreleased Peach version below
       - run: |
-          curl -fsSL https://www.peachsim.com/install.sh | PEACH_VERSION=0.1.4164 PEACH_NO_MODIFY_PATH=1 sh
+          curl -fsSL https://www.peachsim.com/install.sh | PEACH_VERSION=0.1.4167 PEACH_NO_MODIFY_PATH=1 sh
           mkdir -p "$RUNNER_TEMP/bin"
-          printf '#!/bin/sh\ncase "$*" in *channels/ready*) echo 0.1.4164;; *) exec /usr/bin/curl "$@";; esac\n' > "$RUNNER_TEMP/bin/curl"
+          printf '#!/bin/sh\ncase "$*" in *channels/ready*) echo 0.1.4167;; *) exec /usr/bin/curl "$@";; esac\n' > "$RUNNER_TEMP/bin/curl"
           chmod +x "$RUNNER_TEMP/bin/curl"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
