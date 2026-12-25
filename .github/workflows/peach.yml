@@ -21,39 +21,13 @@ jobs:
       - uses: actions/checkout@v4
       # test only: this run uses the unreleased Peach version below
       - run: |
-          curl -fsSL https://www.peachsim.com/install.sh | PEACH_VERSION=0.1.4166 PEACH_NO_MODIFY_PATH=1 sh
+          curl -fsSL https://www.peachsim.com/install.sh | PEACH_VERSION=0.1.4167 PEACH_NO_MODIFY_PATH=1 sh
           mkdir -p "$RUNNER_TEMP/bin"
-          printf '#!/bin/sh\ncase "$*" in *channels/ready*) echo 0.1.4166;; *) exec /usr/bin/curl "$@";; esac\n' > "$RUNNER_TEMP/bin/curl"
+          printf '#!/bin/sh\ncase "$*" in *channels/ready*) echo 0.1.4167;; *) exec /usr/bin/curl "$@";; esac\n' > "$RUNNER_TEMP/bin/curl"
           chmod +x "$RUNNER_TEMP/bin/curl"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - run: |
-          cat > "$RUNNER_TEMP/listen.mjs" <<'JS'
-          import { appendFileSync } from 'node:fs'
-          import { isMainThread } from 'node:worker_threads'
-          if (isMainThread && String(process.argv[1]).endsWith('/runner.mjs')) {
-            const note = (...parts) => appendFileSync('/home/runner/work/_temp/listen.log', parts.join(' | ') + '\n')
-            note('loaded', process.argv[1])
-            const parse = JSON.parse
-            JSON.parse = (text, ...rest) => {
-              const value = parse(text, ...rest)
-              if (typeof value?.url === 'string') note('address', value.url.slice(0, 1200))
-              return value
-            }
-            const real = globalThis.fetch
-            globalThis.fetch = async (input, init) => {
-              const url = String(input?.url ?? input), r = await real(input, init)
-              if (/__peach|localhost:7|r2\.peachsim/.test(url)) {
-                const t = await r.clone().text().catch((e) => 'unreadable ' + e)
-                note(r.status, t.length, url.slice(0, 300), t.slice(0, 700).replace(/\n/g, ' '))
-              }
-              return r
-            }
-          }
-          JS
       - uses: sootbean/soot-preview-action@v1
-        env:
-          NODE_OPTIONS: --import=/home/runner/work/_temp/listen.mjs
         with:
           mode: build
           platform: ios
@@ -62,5 +36,3 @@ jobs:
           node-version: "22"
           start: npm run start --workspace apps/mobile -- --port 8081
           port: "8081"
-      - if: always()
-        run: cat "$RUNNER_TEMP/listen.log" || echo "nothing asked"
